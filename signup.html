@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Do It Today</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+</head>
+<body class="light-mode auth-page">
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <i class="fas fa-check-double"></i>
+        <h2>Create Account</h2>
+        <p>Start organizing your life</p>
+      </div>
+      <form id="signupForm">
+        <div class="input-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="signupEmail" placeholder="Email address" required autocomplete="email">
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="signupPassword" placeholder="Password (min 6 characters)" required autocomplete="new-password">
+        </div>
+        <div class="input-group">
+          <i class="fas fa-check-circle"></i>
+          <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+        </div>
+        <button type="submit" class="btn-primary btn-block">Sign Up</button>
+      </form>
+      <div class="auth-footer">
+        <p>Already have an account? <a href="login.html">Login</a></p>
+      </div>
+      <div id="authError" class="error-message"></div>
+    </div>
+  </div>
+  <script src="js/firebase.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    const signupForm = document.getElementById('signupForm');
+    const errorDiv = document.getElementById('authError');
+
+    firebase.auth().onAuthStateChanged((user) => {
+      if (user) window.location.href = 'index.html';
+    });
+
+    signupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('signupEmail').value.trim();
+      const password = document.getElementById('signupPassword').value;
+      const confirm = document.getElementById('confirmPassword').value;
+      errorDiv.textContent = '';
+
+      if (password !== confirm) {
+        errorDiv.textContent = 'Passwords do not match.';
+        return;
+      }
+      if (password.length < 6) {
+        errorDiv.textContent = 'Password must be at least 6 characters.';
+        return;
+      }
+      try {
+        await firebase.auth().createUserWithEmailAndPassword(email, password);
+        window.location.href = 'index.html';
+      } catch (err) {
+        let msg = 'Signup failed. ';
+        if (err.code === 'auth/email-already-in-use') msg = 'Email already registered.';
+        else if (err.code === 'auth/invalid-email') msg = 'Invalid email address.';
+        else msg += err.message;
+        errorDiv.textContent = msg;
+      }
+    });
+  </script>
+</body>
+</html>

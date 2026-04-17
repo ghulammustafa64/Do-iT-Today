@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Do It Today - Your Tasks</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Firebase Compat SDK (works without server) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+</head>
+<body class="light-mode">
+  <div class="app-container">
+    <header class="app-header">
+      <h1><i class="fas fa-check-double"></i> Do It Today</h1>
+      <div class="header-actions">
+        <button id="darkModeToggle" class="icon-btn" aria-label="Dark mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </header>
+
+    <main class="todo-main">
+      <!-- Add Todo -->
+      <div class="add-todo-card">
+        <form id="addTodoForm">
+          <input type="text" id="todoTitleInput" placeholder="What needs to be done?" autocomplete="off" required>
+          <button type="submit" class="btn-primary"><i class="fas fa-plus"></i> Add</button>
+        </form>
+      </div>
+
+      <!-- Filters + Search -->
+      <div class="controls-bar">
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="pending">Pending</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+        <div class="search-group">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="searchInput" placeholder="Search tasks..." class="search-input">
+        </div>
+      </div>
+
+      <!-- Todo List Container -->
+      <div id="todoListContainer" class="todo-list">
+        <div class="loading-placeholder"><i class="fas fa-spinner fa-pulse"></i> Loading tasks...</div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Our JavaScript modules (order matters) -->
+  <script src="js/firebase.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
